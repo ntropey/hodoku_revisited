@@ -2,6 +2,7 @@
   "name": "hodoku-revisited",
   "private": true,
   "version": "0.0.0",
+  "author": "Revisited Labs <support@revisitedlabs.com>",
   "description": "A modern TypeScript port of HoDoKu, the Sudoku generator/solver/trainer",
   "license": "GPL-3.0-or-later",
   "engines": {

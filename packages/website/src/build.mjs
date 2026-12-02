@@ -22,7 +22,6 @@ const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, '..', 'dist');
 const appDist = join(here, '..', '..', 'app', 'dist');
 const siteUrl = (process.env.SITE_URL || 'https://hodokurevisited.com/').replace(/\/?$/, '/');
-const REPO = 'https://github.com/ntropey/hodoku_revisited';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -93,7 +92,6 @@ ${renderJsonLd(jsonld)}
     <a href="${root}techniques/">Techniques</a>
     <a href="${root}manual/">Manual</a>
     <a href="${root}about">About</a>
-    <a href="${REPO}">GitHub</a>
     <a class="btn small" href="${root}play/">Open solver</a>
   </nav>
 </header>
@@ -109,7 +107,7 @@ ${body}
     <a href="https://nonogramrevisited.com/" target="_blank" rel="noopener noreferrer">Nonogram Revisited</a> ·
     <a href="https://dolcecolore.com/" target="_blank" rel="noopener noreferrer">Dolce Colore</a>
   </p>
-  <p><a href="${REPO}">GitHub</a> · <a href="${REPO}/commits/main">Changelog</a> · <a href="https://apps.microsoft.com/detail/9NHH9PLSQ0M4" target="_blank" rel="noopener noreferrer">Microsoft Store</a> · <a href="https://play.google.com/store/apps/details?id=com.revisitedlabs.hodoku" target="_blank" rel="noopener noreferrer">Google Play</a> · <a href="https://hodoku.sourceforge.net/">Original site</a> · <a href="${root}about">About and license</a> · <a href="${root}privacy">Privacy</a></p>
+  <p><a href="https://apps.microsoft.com/detail/9NHH9PLSQ0M4" target="_blank" rel="noopener noreferrer">Microsoft Store</a> · <a href="https://play.google.com/store/apps/details?id=com.revisitedlabs.hodoku" target="_blank" rel="noopener noreferrer">Google Play</a> · <a href="https://hodoku.sourceforge.net/">Original site</a> · <a href="${root}about">About and license</a> · <a href="${root}privacy">Privacy</a></p>
 </footer>
 </body>
 </html>
@@ -538,7 +536,7 @@ add(
   'about.html',
   page({
     title: 'About Hodoku Revisited, a free sudoku solver | License',
-    description: 'Hodoku Revisited is a free, open source sudoku solver and trainer based on HoDoKu. Where it comes from, how it is licensed, and how to get the source.',
+    description: 'Hodoku Revisited is a free, open source sudoku solver and trainer based on HoDoKu. Where it comes from and how it is licensed.',
     root: '',
     path: 'about',
     jsonld: siteUrl
@@ -547,7 +545,7 @@ add(
           '@type': 'AboutPage',
           name: 'About Hodoku Revisited',
           url: `${siteUrl}about`,
-          description: 'Hodoku Revisited is a free, open source sudoku solver and trainer based on HoDoKu. Where it comes from, how it is licensed, and how to get the source.',
+          description: 'Hodoku Revisited is a free, open source sudoku solver and trainer based on HoDoKu. Where it comes from and how it is licensed.',
         }
       : undefined,
     body: `<h1>About</h1>
@@ -555,7 +553,7 @@ add(
 <h2>Accuracy</h2>
 <p>The solver was ported technique by technique. Its output is tested against the original program: hundreds of puzzles are solved with HoDoKu 2.2.0, and the new engine must find exactly the same steps, in the same order, with the same score and difficulty rating.</p>
 <h2>License</h2>
-<p>Hodoku Revisited comes with ABSOLUTELY NO WARRANTY. The code is free software under the GNU General Public License, version 3 or later, as the original. You may use, study, change and share it under those terms. The complete source code is at <a href="${REPO}">${REPO}</a>. Changes to the original code are marked in the file headers.</p>
+<p>Hodoku Revisited comes with ABSOLUTELY NO WARRANTY. The code is free software under the GNU General Public License, version 3 or later, as the original. You may use, study, change and share it under those terms. Changes to the original code are marked in the file headers.</p>
 <p>Hodoku Revisited is not affiliated with or endorsed by the original author. The technique guides and the user interface are new texts and designs and are not taken from the HoDoKu manual.</p>
 <p>The puzzle generator follows the approach of HoDoKu; thanks to Michael Fowler's generator ideas credited there.</p>`,
   }),
@@ -585,7 +583,7 @@ add(
 <p>You can also manage or turn off personalized ads in <a href="https://adssettings.google.com/">Google's ad settings</a>, and learn how Google uses data at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
 <p>The solver app under <a href="play/">/play/</a> shares the same consent preference (and offers "Cookie settings" under <em>Settings → About and license</em>). Your games, history and settings stay in your browser.</p>
 <p>This site has no accounts and uses no analytics of its own.</p>
-<p>Questions: email <a href="mailto:support@revisitedlabs.com">support@revisitedlabs.com</a> or open an issue at <a href="${REPO}/issues">${REPO}/issues</a>.</p>`,
+<p>Questions: email <a href="mailto:support@revisitedlabs.com">support@revisitedlabs.com</a>.</p>`,
   }),
 );
 

@@ -97,7 +97,6 @@ https://hodokurevisited.com/privacy
 Revisited Labs
 
 **Contact Email** [REQUIRED]
-<!-- Replace with the monitored Chrome Web Store publisher contact email before upload -->
 support@revisitedlabs.com
 
 **Support URL / Email** [RECOMMENDED]
@@ -110,7 +109,8 @@ https://hodokurevisited.com/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.0 | 2026-11-25 | Initial release: offline side panel 9x9 Sudoku board, 5 difficulty levels (Easy to Extreme), pencil notes, mistake check, timer, and local progress persistence. | Draft |
+| 1.0.1 | 2026-12-02 | Added `homepage_url` (`https://hodokurevisited.com/`) and bumped version to align publisher display name (`Revisited Labs`) across Edge Add-ons & Chrome Web Store. | Ready |
+| 1.0.0 | 2026-11-25 | Initial release: offline side panel 9x9 Sudoku board, 5 difficulty levels (Easy to Extreme), pencil notes, mistake check, timer, and local progress persistence. | Published |
 
 ## Review Notes
 

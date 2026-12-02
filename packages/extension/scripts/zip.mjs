@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -64,7 +64,11 @@ if (disallowed.length > 0) {
 if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
 
 console.log('Packaging extension into ZIP...');
-const command = `powershell -Command "Compress-Archive -Path '${distDir}\\*' -DestinationPath '${zipPath}' -Force"`;
-execSync(command, { stdio: 'inherit' });
+if (process.platform === 'win32') {
+  const command = `powershell -Command "Compress-Archive -Path '${distDir}\\*' -DestinationPath '${zipPath}' -Force"`;
+  execSync(command, { stdio: 'inherit' });
+} else {
+  execFileSync('zip', ['-r', '-q', zipPath, '.'], { cwd: distDir, stdio: 'inherit' });
+}
 
 console.log(`Extension packaged successfully: ${zipPath}`);

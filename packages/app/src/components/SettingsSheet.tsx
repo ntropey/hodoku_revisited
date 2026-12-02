@@ -144,10 +144,6 @@ export function SettingsSheet({ settings, onChange, onResetNotes, onClearNotes, 
               License text
             </a>{' '}
             ·{' '}
-            <a href="https://github.com/ntropey/hodoku_revisited" target="_blank" rel="noopener noreferrer">
-              Source code
-            </a>{' '}
-            ·{' '}
             <a
               href={appShell ? 'https://hodokurevisited.com/privacy' : '../privacy.html'}
               target={appShell ? '_blank' : undefined}

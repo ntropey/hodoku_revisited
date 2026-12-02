@@ -2,8 +2,9 @@
   "manifest_version": 3,
   "name": "Hodoku Revisited — Sudoku",
   "short_name": "Hodoku",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Offline Sudoku puzzles in your browser side panel. Five difficulty levels, pencil notes, timer. Zero ads, zero tracking.",
+  "homepage_url": "https://hodokurevisited.com/",
   "minimum_chrome_version": "114",
   "offline_enabled": true,
   "icons": {
