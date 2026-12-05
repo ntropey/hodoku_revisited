@@ -731,6 +731,7 @@ writeFileSync(
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Signal: ai-train=no, search=yes, ai-input=yes
 
 /site.css
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
@@ -771,7 +772,7 @@ if (!gated && siteUrl !== '/') {
   // Puzzle permalinks (?p=...) are an unbounded set of URLs: every board state is a valid
   // address. They canonicalize to /play/, so keep crawlers out of the space instead of spending
   // crawl budget on it.
-  writeFileSync(join(out, 'robots.txt'), `User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\nDisallow: /play/?p=\nSitemap: ${siteUrl}sitemap.xml\n`);
+  writeFileSync(join(out, 'robots.txt'), `User-agent: *\nContent-Signal: ai-train=no, search=yes, ai-input=yes\nAllow: /\nDisallow: /play/?p=\nSitemap: ${siteUrl}sitemap.xml\n`);
 }
 writeFileSync(
   join(out, 'llms.txt'),
