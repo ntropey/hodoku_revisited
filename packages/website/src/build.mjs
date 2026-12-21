@@ -107,7 +107,7 @@ ${body}
     <a href="https://nonogramrevisited.com/" target="_blank" rel="noopener noreferrer">Nonogram Revisited</a> ·
     <a href="https://dolcecolore.com/" target="_blank" rel="noopener noreferrer">Dolce Colore</a>
   </p>
-  <p><a href="https://apps.microsoft.com/detail/9NHH9PLSQ0M4" target="_blank" rel="noopener noreferrer">Microsoft Store</a> · <a href="https://play.google.com/store/apps/details?id=com.revisitedlabs.hodoku" target="_blank" rel="noopener noreferrer">Google Play</a> · <a href="https://hodoku.sourceforge.net/">Original site</a> · <a href="${root}about">About and license</a> · <a href="${root}privacy">Privacy</a></p>
+  <p><a href="https://apps.microsoft.com/detail/9NHH9PLSQ0M4" target="_blank" rel="noopener noreferrer">Microsoft Store</a> · <a href="https://play.google.com/store/apps/details?id=com.revisitedlabs.hodoku" target="_blank" rel="noopener noreferrer">Google Play</a> · <a href="https://hodoku.sourceforge.net/">Original site</a> · <a href="${root}about">About and license</a> · <a href="${root}privacy">Privacy</a> · <a href="${root}contact">Contact</a></p>
 </footer>
 </body>
 </html>
@@ -280,6 +280,14 @@ add(
   <article><p class="eyebrow">Hints</p><h2>Vague, concrete or the full step</h2><p>You choose how much a sudoku hint gives away. Start with a Socratic nudge, name the technique, or highlight every candidate involved.</p></article>
   <article><p class="eyebrow">Analyzer</p><h2>See the whole solution path</h2><p>Get the techniques the solver would use and the hardest one required, plus a difficulty rating for any sudoku puzzle you paste in.</p></article>
   <article><p class="eyebrow">Library</p><h2>From singles to last resort</h2><p>${TECHNIQUES.length} technique guides, written new. Every example is a board you can step through and open in the app.</p></article>
+</section>
+<section class="why">
+  <p class="eyebrow">Why logic, not guessing</p>
+  <h2>Why a step-by-step sudoku solver matters</h2>
+  <p>A sudoku is a logic puzzle, not a guessing game. Every well-formed puzzle has exactly one solution, and every cell of that solution can be reached by reasoning from the givens. The value of a solver is not just that it produces the answer: it is whether it can show you the chain of deductions that gets there. A program that fills the grid with backtracking tells you nothing about how the puzzle works. A solver that names the technique behind each move turns a finished board into a lesson.</p>
+  <p>That difference shows up most clearly when you are stuck. A bare answer spoils the puzzle; a good hint does the opposite. It points at the part of the board that matters and explains why the candidates involved cannot all be true. That is why Hodoku Revisited reports each step the way a person would find it, from full houses and naked singles to X-Wings, XY-Wings, chains and forcing nets. The technique list is not decoration: it is the order in which a careful human solver would look for progress.</p>
+  <p>It also makes practice deliberate. When you know the name of the pattern that defeated you, you can study that technique on its own, ask for a harder example, or return to a simpler puzzle and watch for the same shape. Over time you stop trying techniques at random and start recognizing the structure of the candidate grid: where a digit has only two places in a unit, where three cells hold only three candidates, or where two rows mirror each other. Those habits make you faster and make the harder puzzles satisfying rather than frustrating.</p>
+  <p>Because the solving engine is tested against the original HoDoKu 2.2.0 step by step, every hint is a real logical deduction rather than a guess dressed up as advice. You can read the reasoning, disagree with it, check it against the <a href="techniques/">technique guides</a>, and then try the next move yourself. That is the whole point of a trainer: not to solve the puzzle for you, but to make the next puzzle something you can solve on your own.</p>
 </section>
 <section class="learnhome"><p class="eyebrow">New to sudoku or looking for HoDoKu?</p><p>Read <a href="learn/how-to-solve-sudoku">how to solve sudoku</a> step by step, see <a href="learn/sudoku-difficulty-levels">what the difficulty levels mean</a>, look up a word in the <a href="learn/sudoku-glossary">glossary</a>, or learn how to run <a href="learn/hodoku-online-no-java">HoDoKu online on Mac, Windows &amp; mobile (no Java)</a>.</p></section>
 <section class="trust">
@@ -587,6 +595,88 @@ add(
   }),
 );
 
+// ---- contact
+add(
+  'contact.html',
+  page({
+    title: 'Contact | Hodoku Revisited',
+    description: 'Contact Hodoku Revisited: send a message to engineering support about the sudoku solver, store purchases, or privacy.',
+    root: '',
+    path: 'contact',
+    jsonld: siteUrl
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          name: 'Contact Hodoku Revisited',
+          url: `${siteUrl}contact`,
+          description: 'Contact Hodoku Revisited: send a message to engineering support about the sudoku solver, store purchases, or privacy.',
+          email: 'support@revisitedlabs.com',
+        }
+      : undefined,
+    body: `<h1>Contact</h1>
+<p class="lead">Questions, bug reports or feedback about Hodoku Revisited? Send a message to engineering support.</p>
+<h2>Send a message to engineering support</h2>
+<p>No ticket bot and no phone tree. Tell us what happened and we will reply within one business day. The form below prepares an email for you: it opens your email app with the subject and message filled in, and nothing is sent until you press Send there.</p>
+<form class="contact-form" id="contact-form" action="mailto:support@revisitedlabs.com" method="post" enctype="text/plain">
+  <div class="contact-grid">
+    <label class="contact-field">Name
+      <input type="text" name="name" autocomplete="name" required maxlength="120">
+    </label>
+    <label class="contact-field">Email
+      <input type="email" name="email" autocomplete="email" required maxlength="254">
+    </label>
+  </div>
+  <label class="contact-field">Topic
+    <select name="topic">
+      <option>General</option>
+      <option>Hodoku</option>
+      <option>Store purchase</option>
+      <option>Privacy or security</option>
+    </select>
+  </label>
+  <label class="contact-field">Message
+    <textarea name="message" rows="6" required maxlength="4000" placeholder="Tell us what happened, what you expected, and which browser or device you used."></textarea>
+  </label>
+  <div class="contact-actions">
+    <span class="contact-status" id="contact-status" role="status" aria-live="polite"></span>
+    <button type="submit" class="btn">Send message</button>
+  </div>
+</form>
+<p class="contact-fallback">Prefer your own email app? Write to <a href="mailto:support@revisitedlabs.com">support@revisitedlabs.com</a> directly. That address is the fallback if the form does not open a message for you.</p>
+<h2>What to write about</h2>
+<ul>
+<li><strong>Bugs and wrong hints:</strong> tell us which page or puzzle you were on, what you expected, and what happened. A puzzle string or a shared link helps.</li>
+<li><strong>The website and guides:</strong> unclear wording, typos or a technique guide that could explain something better.</li>
+<li><strong>Store purchases:</strong> include the store you bought from and the email address on the order. Billing and refunds are handled by the store, but we can help with app problems.</li>
+<li><strong>Privacy and security:</strong> questions about cookies, consent, ads or a security report. See the <a href="privacy">privacy page</a> as well.</li>
+</ul>
+<h2>What stays on your device</h2>
+<p>Puzzles and games run entirely in your browser. There are no accounts, and no data leaves your device: your games, history and settings are stored locally in your browser. The contact form is the only part of this site that hands a message to your email app, and only when you submit it.</p>
+<p>We cannot solve a specific puzzle by email or offer paid support. The solver at <a href="play/">/play/</a> can analyze any puzzle and explain each step, and the <a href="techniques/">technique guides</a> describe the patterns in more detail. We read every message, though replies may take a little longer on weekends and holidays.</p>
+<script>
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  var status = document.getElementById('contact-status');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    var data = new FormData(form);
+    var name = String(data.get('name') || '').trim();
+    var email = String(data.get('email') || '').trim();
+    var topic = String(data.get('topic') || 'General');
+    var message = String(data.get('message') || '').trim();
+    var subject = '[Hodoku Revisited] ' + topic + (name ? ' - ' + name : '');
+    var body = 'Name: ' + name + '\\nEmail: ' + email + '\\nTopic: ' + topic + '\\n\\n' + message + '\\n';
+    var href = 'mailto:support@revisitedlabs.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    if (status) status.textContent = 'Opening your email app with this message filled in...';
+    window.location.href = href;
+  });
+})();
+</script>`,
+  }),
+);
+
 // ---- 404
 add(
   '404.html',
@@ -646,6 +736,16 @@ main{max-width:760px;margin:0 auto;padding:16px}main.wide{max-width:1200px}
 .cards article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px}.cards h2{font-size:1.35rem;margin:.2em 0 .4em}
 .trust{border-top:1px solid var(--line);margin-top:32px;color:var(--muted)}
 .learnhome{margin:32px 0 0;padding:20px 24px;background:var(--card);border:1px solid var(--line);border-radius:10px}.learnhome p{margin:.2em 0}
+.why{max-width:75ch;margin:36px 0 0}.why h2{font-size:clamp(1.5rem,2.6vw,2rem);margin:.15em 0 .4em}.why p{line-height:1.7}
+.contact-form{margin:20px 0 8px;padding:20px 24px;background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:14px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.contact-field{display:flex;flex-direction:column;gap:6px;font-weight:500}
+.contact-field input,.contact-field select,.contact-field textarea{font:inherit;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 12px;width:100%}
+.contact-field textarea{resize:vertical;min-height:140px}
+.contact-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.contact-actions .btn{margin:0;cursor:pointer;font:inherit;font-weight:500}
+.contact-status{color:var(--muted);font-size:.9rem}
+.contact-fallback{color:var(--muted);font-size:.95rem}
 .glossary dt{font-weight:600;margin-top:14px}.glossary dd{margin:2px 0 0}
 .note{color:var(--muted);font-size:.95rem}
 .band{display:inline-block;font:600 .7rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:3px;background:var(--surface-2);color:var(--muted)}

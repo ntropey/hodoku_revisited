@@ -16,6 +16,9 @@ export const TECHNIQUES = [
     body: [
       'If eight of the nine cells in a row, column or box are filled, the last cell must hold the digit that is missing. This is the simplest step in sudoku.',
       'Example: row 4 contains 1, 2, 3, 4, 5, 6, 7 and 8, with one empty cell. That cell is a 9.',
+      'Use it whenever a unit is almost full: at the start of an easy puzzle, after every placement, and in the final cells of any solve. It needs no pencil marks and no candidate list, so it is worth a quick scan before trying anything harder.',
+      'Count the filled cells in each row, column and box, or glance at the empty cells and look for a unit with just one gap. Read across the row, down the column and around the box to confirm that eight different digits are present, then place the ninth. The same check works in reverse: when two digits are missing from a unit with two empty cells, neither cell is a full house yet.',
+      'The usual slip is reading the missing digit from only one or two units a cell belongs to, or miscounting a crowded box. With pencil marks shown, the last cell of a unit also looks like a naked single; the solver reports it as a full house because the unit itself is the reason the digit is forced. Skipping these easy placements while hunting for advanced patterns is the most common way to waste time. Practice spotting full houses and finishing puzzles cleanly in the app at /play/.',
     ],
   },
   {
@@ -26,6 +29,9 @@ export const TECHNIQUES = [
     body: [
       'Look at one empty cell and cross out every digit that already appears in its row, column or box. If exactly one digit remains, that digit goes in the cell.',
       'It is called "naked" because the single candidate is visible without looking at any other cell. With pencil marks turned on, these are the cells showing just one small digit.',
+      'Reach for naked singles once you have written candidates, and again after every elimination or placement, because each new digit removes candidates from its peers. They are the natural next step on Easy and Medium puzzles and often reappear late in a Hard puzzle after a chain does its work.',
+      'With Show candidates turned on in the app, scan the empty cells for one that contains a single small digit. On paper, check each empty cell against the digits already placed in its row, column and box. The order does not matter, but you must check all three units before trusting the result.',
+      'Common mistakes are forgetting to cross a placed digit out of neighboring cells, which hides or invents singles, and checking only the row and column while ignoring the box. A cell with several candidates is not a naked single just because one of them looks likely. Practice in the app at /play/, where the candidate lists update for you.',
     ],
   },
   {
@@ -36,6 +42,9 @@ export const TECHNIQUES = [
     body: [
       'Pick a unit (row, column or box) and a digit that is not yet placed in it. If only one cell of that unit can still take the digit, it goes there, even if that cell has other candidates too.',
       'Example: in box 5 the digit 7 is blocked in every cell except r5c6 because of 7s in other rows and columns. Then r5c6 is 7.',
+      'Use hidden singles during the first scan of every puzzle and after any placement. They are often available before the candidate grid looks promising, and on Easy puzzles the whole solve can be done with nothing else.',
+      'Look at where a digit can go inside a unit, not at what a single cell can hold. Cross-hatch the lines of the placed digits of that digit through the boxes: if the free cells in a box leave only one place, that is a hidden single. With pencil marks on, find the digit that appears in exactly one cell of a row, column or box.',
+      'A frequent mistake is looking at a cell and stopping at the first candidate instead of asking where a digit must go in the unit. Another is forgetting that a hidden single is a placement even when the cell still has other candidates; those candidates are simply removed once the digit is placed. If a digit has two possible places in a box, it is not a hidden single yet. Practice scanning digit by digit in the app at /play/.',
     ],
     tip: 'Scan one digit at a time across all boxes. This is the most productive habit for easy and medium puzzles.',
   },
@@ -48,6 +57,8 @@ export const TECHNIQUES = [
       'Type 1 (pointing): if all candidates for a digit inside a box lie in one row (or column), then that digit must go in that row inside the box. So it can be removed from the rest of that row outside the box.',
       'Type 2 (claiming): if all candidates for a digit inside a row (or column) lie within one box, the digit must go in that box in that row, so it can be removed from the other cells of the box.',
       'Both types are the same fact seen from two sides: the digit is "locked" into the cells where a box and a line meet.',
+      'Reach for locked candidates when singles dry up and the candidate grid is still fairly full, especially on Medium puzzles. To spot them, pick a box and a digit, and see whether every remaining candidate for that digit in the box sits in one row or one column. Then try the reverse: pick a row or column and check whether a digit\'s candidates inside it all fall in one box. Highlighting a digit in the app makes the shape easy to see.',
+      'The common mistake is eliminating in the wrong direction: pointing removes the digit from the rest of the line outside the box, not from other cells inside the box, while claiming removes it from the rest of the box outside the line. If the candidates spread across two rows and two columns, nothing is locked yet. Remember that the step removes candidates only; it never places a digit. Practice both types in the app at /play/.',
     ],
   },
   {
@@ -58,6 +69,9 @@ export const TECHNIQUES = [
     body: [
       'If two cells in a unit both have only the same two candidates, say 3 and 8, then those two digits must fill those two cells, in some order. Remove 3 and 8 from every other cell in that unit. That is a Naked Pair.',
       'The idea extends: three cells whose candidates together are only three digits form a Naked Triple, and four cells with four digits a Naked Quad. The cells do not need to hold every digit of the set: {1,2}, {2,3} and {1,3} work, and so does {1,2,3}, {1,2}, {2,3}.',
+      'Try naked subsets after singles and locked candidates have stalled, when many cells have only two or three candidates left. They are especially useful in rows, columns and boxes where several cells share the same small candidates. The pair is the easiest to find; triples take a little more patience, and quads are rare.',
+      'Work one unit at a time. For a naked pair, look for two cells that hold exactly the same two candidates. For a triple, pick three cells and take the union of their candidates: if it contains exactly three digits, those three digits are locked into those cells. If the union has four or more digits, it is not a naked triple. A quad works the same way with four cells and four digits.',
+      'The usual error is counting a union with more digits than cells, or looking only for identical pairs and missing triples with mixed candidates. Eliminate the subset digits from the other cells of the same unit only; the subset cells keep their candidates, and cells outside that unit are untouched. Remember that a subset can hide in a box as well as in a row or column, and that stale pencil marks will make a false pair look real. Practice finding pairs and triples in the app at /play/.',
     ],
   },
   {
@@ -68,6 +82,9 @@ export const TECHNIQUES = [
     body: [
       'If two digits, say 4 and 6, appear as candidates in only two cells of a unit, then those cells must hold 4 and 6. Remove every other candidate from those two cells. That is a Hidden Pair.',
       'Hidden subsets are the mirror image of naked subsets: a hidden pair in a unit corresponds to a naked set formed by the remaining cells. Triples and quads work the same way with three or four digits.',
+      'Hidden subsets are worth a look when naked subsets and locked candidates have not produced anything and the candidate grid is dense. They are easy to overlook because the pattern is about where digits can go rather than what a cell contains. Work one unit at a time, and check rows, columns and boxes alike.',
+      'For each digit in the unit, list the cells where it is still a candidate. If two digits both appear in exactly the same two cells, those cells form a hidden pair: the two digits must occupy them, so every other candidate can be removed from those cells. The same search with three digits in three cells finds a hidden triple, and four digits in four cells a hidden quad. Using candidate highlights in the app helps you see which digits share the same cells.',
+      'Do not confuse hidden subsets with naked ones: here you remove the extra candidates from the subset cells, not the subset digits from the rest of the unit. A digit that has only one possible cell is a hidden single, not a hidden pair. The digits must be confined to the chosen cells; if one of them also appears elsewhere in the unit, the subset is not closed. Also check that each selected cell really contains at least one of the subset digits. Practice in the app at /play/.',
     ],
   },
   {
@@ -78,6 +95,9 @@ export const TECHNIQUES = [
     body: [
       'Take a digit. If in two different rows it has exactly two candidate cells each, and they sit in the same two columns, the four cells form a rectangle. The digit must occupy one diagonal of that rectangle, so it will be used once in each of the two columns.',
       'Therefore, remove that digit from all other cells of those two columns. The same logic works with rows and columns swapped.',
+      'Use X-Wing on Hard puzzles when singles, locked candidates and subsets have stalled, and when a digit has exactly two candidates in several rows or columns. It is a single-digit pattern, so you need only follow one digit at a time. Switch on candidate display and highlight the digit to make the rectangles visible.',
+      'Check rows first: find two rows in which the chosen digit has exactly two candidates, and see whether those candidates sit in the same two columns. If they do, the four cells form a rectangle and each of the two columns must receive the digit once, in one of the rectangle cells. The same check works with rows and columns swapped. Be careful to confirm that each base row has no third candidate for the digit anywhere else.',
+      'A common mistake is calling any four candidates a rectangle when one of the rows has an extra candidate in a third column; that is not an X-Wing and may be a finned fish instead. Eliminate the digit only from other cells in the two cover columns, not from the four corners and not from the rest of the base rows. Do not confuse it with a Skyscraper, which uses two rows but three columns. Practice spotting X-Wings with highlighted candidates in the app at /play/.',
     ],
     tip: 'X-Wing is the smallest basic fish. Swordfish and Jellyfish extend it to three and four rows.',
   },
@@ -89,6 +109,9 @@ export const TECHNIQUES = [
     body: [
       'For a digit, find three rows in which its candidates lie within the same three columns (each row may use two or three of them). Then the digit must be placed once in each of these columns in these rows, so you can remove it from all other cells of the three columns.',
       'A Jellyfish does the same with four rows and four columns. Larger fish exist but are rarely needed, since a smaller pattern from the opposite direction usually exists as well.',
+      'Try Swordfish on Hard puzzles after checking for X-Wings and other smaller fish. It appears when a single digit is nearly confined to a few columns across three rows, so sparse candidates for that digit and the candidate highlight are your friends. Jellyfish is the same search with four rows; it is rarer and usually a smaller pattern exists elsewhere.',
+      'Highlight one digit and look at three rows together. Collect the columns in which the digit appears in those rows: if the total is three columns, and each row has at least two candidates within them, you have a Swordfish. Then every one of those three columns must contain the digit once inside the chosen rows, so remove the digit from all other cells of those columns. Check the column-based version too, choosing three columns and looking across rows.',
+      'It is easy to include a row that has a candidate in a fourth column; that extra candidate breaks the plain fish and may make it a finned fish. Make sure no chosen row has only one candidate, since that would be a hidden single or a simpler pattern, and make sure each cover column really contains a candidate in the chosen rows. Eliminations belong in the cover columns, not in the base rows. A smaller X-Wing hidden among the three rows should be used first. Practice spotting three-line fish in the app at /play/.',
     ],
   },
   {
@@ -99,6 +122,9 @@ export const TECHNIQUES = [
     body: [
       'Take a digit that has exactly two candidates in each of two rows. If one pair of these candidates is in the same column (the base), the other two (the roofs) are in different columns. One of the two roofs must be the digit, no matter how the base resolves.',
       'So any cell that sees both roofs cannot be that digit. Remove the digit from all such cells.',
+      'Use Skyscraper when a single digit has exactly two candidates in two rows and the simpler fish do not apply: the two rows share one column but not both. It is a common find on Hard puzzles once the candidate grid is filled in, so check for it before moving on to chains.',
+      'Highlight the digit and find two rows with exactly two candidates each that share one column. The shared column is the base; the two remaining candidates are the roofs and sit in different columns. A cell seeing both roofs cannot hold the digit. In practice those cells are usually at the crossings of one roof\'s row and the other roof\'s column, but any cell that shares a unit with both roofs qualifies. Remember the rows and columns can trade roles.',
+      'If two rows with two candidates each share both columns, you have an X-Wing, not a Skyscraper; if a row has three candidates, the pattern does not apply. Eliminate only from cells that see both roofs, never from cells seeing just one, and do not remove the digit from the base cells. Check the column version as well, since a pattern that is hard to see in rows may stand out in columns. Practice finding Skyscrapers in the app at /play/.',
     ],
   },
   {
@@ -109,6 +135,9 @@ export const TECHNIQUES = [
     body: [
       'For a digit, find a row where it has exactly two candidates and a column where it has exactly two candidates, with one candidate from each in the same box. The other two candidates (the ends) are then connected by the pattern: at least one of them must be true.',
       'Remove the digit from any cell that sees both ends.',
+      'Look for a 2-String Kite on Hard puzzles when one digit has exactly two candidates in a row and exactly two in a column, and the two links meet inside a single box. It is a short single-digit pattern, so candidate highlighting is usually enough to spot it.',
+      'Pick a digit and mark every row and column that has exactly two candidates for it. A kite needs one such row and one such column with a candidate from each sitting in the same box, and those two in-box candidates must be different cells. The other candidate in the row and the other candidate in the column are the ends of the kite. At least one end must be the digit, so any cell outside the pattern that sees both ends cannot hold it.',
+      'A row or column with more than two candidates is not a strong link and cannot anchor a kite. If the two in-box candidates are the same cell, the shape is not a kite. Do not eliminate from cells that see only one end, and do not remove the digit from the ends themselves. Since the weak link between the two in-box candidates runs through the box, check that they really see each other there. Practice in the app at /play/.',
     ],
   },
   {
@@ -119,6 +148,9 @@ export const TECHNIQUES = [
     body: [
       'In a box, if all candidates of a digit lie in one row r and one column c of that box (a cross shape; the cells of the box outside that row and column are empty of the digit), you have an Empty Rectangle.',
       'Now find a column elsewhere where the digit has exactly two candidates, and one of them lies in row r. Let the other one be in row s. If the first end is the digit, it clears row r in the box, so the box\'s digit must be in column c. If the first end is false, the other end (row s) is the digit. In both cases the digit cannot be at the crossing of row s and column c (if outside the box), so remove it there. Rows and columns can be swapped.',
+      'Empty Rectangle is worth checking on Hard puzzles when a box has very few places left for a digit and those places line up with one row and one column of the box. It often appears after locked candidates have removed some of the digit\'s positions, leaving a cross shape behind.',
+      'Highlight the digit in each box. If every candidate for the digit in a box lies on one row (the cross row) and one column (the cross column) of the box, with no candidates in the four cells away from that row and column, the box holds an Empty Rectangle. Then look along the cross row for a column with exactly two candidates for the digit, one of them in the cross row. If the other candidate lies in row s, the digit can be removed at the crossing of row s and the cross column, provided that cell is outside the box. Swap rows and columns for the other orientation.',
+      'The pattern fails if any candidate sits in the part of the box away from the cross row and cross column; all of them must be on the cross. The strong link must have its first end in the cross row, and the eliminated cell must see both the cross column\'s digit and the other end of the link. Be careful not to eliminate inside the box or in a cell that sees only one part of the argument. Forgetting the row-column swapped version is the easiest way to miss one. Practice in the app at /play/.',
     ],
   },
   {
@@ -129,6 +161,9 @@ export const TECHNIQUES = [
     body: [
       'Find a cell with exactly two candidates, X and Y (the pivot). It sees two other bi-value cells: one with X and Z, another with Y and Z (the pincers).',
       'If the pivot is X, the first pincer becomes Z. If the pivot is Y, the second pincer becomes Z. Either way one pincer is Z, so Z can be removed from any cell that sees both pincers.',
+      'Reach for XY-Wing on Hard puzzles when basic steps stop and the board has many cells with exactly two candidates. It is one of the most common advanced steps, so learn to recognize its three-cell shape before spending time on longer chains.',
+      'Find a bi-value cell with candidates X and Y to act as the pivot. Then look among its peers for two other bi-value cells: one holding X and Z, and the other holding Y and Z, where Z is the same third digit in both. The two pincers must each see the pivot, but they do not need to see each other. Any cell outside the three that sees both pincers cannot contain Z.',
+      'The pincers must genuinely see the pivot; a cell that only shares a digit is not enough. If the two pincers do not share the same third digit Z, there is no XY-Wing, and if the pivot has three candidates you are looking at an XYZ-Wing instead. Eliminate Z only from cells that see both pincers, not from cells that see one pincer or just the pivot. Practice finding XY-Wings in the app at /play/.',
     ],
   },
   {
@@ -139,6 +174,9 @@ export const TECHNIQUES = [
     body: [
       'The pivot holds {X,Y,Z}, one pincer {X,Z} and the other {Y,Z}, and both pincers see the pivot. Whatever the pivot is (X, Y or Z), at least one of the three cells holds Z.',
       'So Z can be removed from every cell that sees all three cells.',
+      'XYZ-Wing is worth looking for on Hard puzzles when an XY-Wing search turns up a pivot with three candidates instead of two. It appears in boards where small candidate cells cluster around a three-candidate cell, often inside a single box.',
+      'Find a cell with exactly three candidates X, Y and Z. Among its peers, look for a bi-value cell with X and Z and another bi-value cell with Y and Z. Both pincers must see the pivot, and together they cover all three digits of the pivot. Whichever digit the pivot takes, at least one of the three cells is Z. Remove Z from every cell that sees all three cells.',
+      'The most common error is eliminating Z from a cell that sees the pivot and one pincer but not the other; the target must see the pivot and both pincers. Check that the two pincers have different digit pairs, since two identical pincers do not form this pattern. A pivot with only two candidates is an XY-Wing, and a pivot with four is not an XYZ-Wing. Practice in the app at /play/.',
     ],
   },
   {
@@ -149,6 +187,9 @@ export const TECHNIQUES = [
     body: [
       'Two cells with the same two candidates {X,Y} that do not see each other, plus a unit where X has exactly two candidates, one seen by each bi-value cell. If one bi-value cell is X, its linked cell in the unit is not X, so the other end of the strong link is X, which makes the second bi-value cell Y. Otherwise the first cell is Y. In both cases at least one of them is Y.',
       'Remove Y from every cell that sees both bi-value cells.',
+      'Use W-Wing on Hard puzzles when you notice the same bi-value pair appearing in two cells that cannot see each other, and one of those digits has a strong link nearby. It is handy when XY-Wing and subset searches come up empty but the candidate grid still has many two-candidate cells.',
+      'Find two cells with the same two candidates X and Y that do not share a row, column or box. Then look for a unit in which X appears in exactly two cells, with one of those cells seeing the first bi-value cell and the other seeing the second. If no such X link exists, try the same search using Y as the linked digit. At least one of the two bi-value cells must be Y (or X when the roles are swapped), so the other digit can be removed from cells that see both bi-value cells.',
+      'If the two bi-value cells already see each other, they are a naked pair in that unit, not a W-Wing. The connecting link must be a strong link: the unit must contain exactly two candidates for the linked digit, not merely two you happen to notice. Make sure each endpoint of that link sees the correct bi-value cell, and remember to eliminate the digit that is not used for the link. If the strong link uses Y, the eliminated digit is X. Practice in the app at /play/.',
     ],
   },
   {
@@ -159,6 +200,9 @@ export const TECHNIQUES = [
     body: [
       'For one digit, mark cells connected by strong links (units where the digit has exactly two candidates) and alternate two colors along the chain. Exactly one color holds the digit.',
       'Color wrap: if two cells of the same color see each other, that color is false, so the digit is in all cells of the other color. Color trap: a cell outside the chain that sees both colors cannot be the digit.',
+      'Simple Colors is a single-digit method for Hard puzzles, useful when one digit has several units with exactly two candidates. It is a good next step when fish and wings do not apply, because it needs only candidate positions and no multi-digit reasoning.',
+      'Highlight the digit and pick a unit with exactly two candidates for it. Color one cell of the pair blue and the other gold. Then find any other unit containing a colored cell and exactly one other candidate for the digit, and color that cell with the opposite color. Repeat until no more cells can be colored. A complete chain has one color true and the other false. A color wrap is when two cells of the same color see each other: that color must be false, and the digit can be placed in the cells of the other color. A color trap is a cell outside the chain that sees both colors; it cannot hold the digit.',
+      'Alternation is the heart of the method, so a single unit with three candidates for the digit breaks the chain and cannot be used as a strong link. Only remove the digit from a cell that sees colors of both kinds, not two cells of the same color. On a color wrap, remember that all cells of the false color are wrong and all cells of the other color are true, so you can place the digit rather than merely remove it. Check every colored cell in a unit before declaring a wrap or trap. Practice coloring in the app at /play/.',
     ],
   },
   {
@@ -169,6 +213,9 @@ export const TECHNIQUES = [
     body: [
       'A valid puzzle has one solution. If four cells in two rows, two columns and two boxes held only the same two digits, you could swap them to get a second solution. So puzzles cannot contain that deadly pattern.',
       'Unique Rectangle types look for three corners with the two digits plus extra candidates and use the ban to remove one of the two digits from the fourth corner (type 1), or to restrict extra candidates in two corners (types 2 to 6). These steps are only valid when the puzzle is known to have a unique solution.',
+      'Uniqueness steps are for Hard puzzles when ordinary logic stalls and a rectangle of cells holding the same two digits catches your eye. They are valid only under the promise that the puzzle has exactly one solution. The app marks hints that rely on this promise, and puzzles you import are checked for a unique solution first.',
+      'Look for four cells at the intersections of two rows and two columns that lie in exactly two boxes: this happens when the two rows share a band and the columns are in different stacks, or the other way around. If three corners hold only the same two digits X and Y and the fourth corner has X and Y plus extra candidates, that fourth corner cannot be X or Y, or the four corners could be swapped to make a second solution. Remove X and Y from that fourth corner; this is the Type 1 Unique Rectangle. Other types use extra candidates in two corners to restrict them.',
+      'A rectangle spread over four boxes, or squeezed into one box, is not the deadly pattern and cannot be used this way. Make sure the three corners really are limited to the two digits, and check the candidates of the fourth corner before removing anything. Never use uniqueness logic on a puzzle you have not confirmed has one solution, and remember that only the extra candidates stay in the fourth corner after Type 1. Practice in the app at /play/.',
     ],
     tip: 'Hodoku Revisited marks uniqueness-based hints so you can tell they rely on that assumption.',
   },
@@ -180,6 +227,9 @@ export const TECHNIQUES = [
     body: [
       'Start with a bi-value cell {A,B}. The next cell sees it and holds {B,C}, the next {C,D}, and so on, up to an end cell that contains A. If the start cell is not A, it is B; that makes the second cell C, the third D, and so on, until the end cell must be A. So at least one of the two end cells is A.',
       'Remove A from every cell that sees both ends. A Remote Pair is the special case where every cell of the chain holds the same two digits.',
+      'XY-Chain is an Unfair-level step to try when wings, fish and single-digit chains have not broken a puzzle and the candidate grid has many two-candidate cells. It can be long, so the solver is a better place to learn it than paper at first.',
+      'Start at any bi-value cell {A,B}. From it, step to another bi-value cell that sees it and shares exactly one candidate, say B, and note its other candidate C. Continue from cell to cell, always moving to a peer that holds the digit you just left and one new digit. The chain is useful when you reach an end cell that contains the starting digit A. At least one of the two end cells must be A, so remove A from every cell that sees both ends. A Remote Pair is the special case where every cell holds the same two digits and the chain has an even number of cells; the ends then carry opposite digits, and both digits can be removed from cells seeing both ends.',
+      'Each link must join cells that see each other and share exactly one digit; a cell with three or more candidates does not belong in an XY-Chain. Do not reuse a cell, because that creates a loop and needs different reasoning. The end cell must contain the digit you started with, and you may only eliminate that digit from cells that see both ends. For Remote Pairs, an odd-length chain of identical pairs gives ends with the same digit and no elimination. Practice in the app at /play/.',
     ],
   },
   {
@@ -190,6 +240,9 @@ export const TECHNIQUES = [
     body: [
       'An Almost Locked Set (ALS) is N cells in one unit with N+1 candidates in total. If you remove one candidate, the rest becomes locked. Take two ALSs, A and B, with a restricted common digit X (every X in A sees every X in B) and a second common digit Z.',
       'If X is in A, then X is not in B, and B loses X, so B holds Z. If X is not in A, then A holds Z. Either way one of the two sets holds Z, so Z can be removed from every cell that sees all Z candidates in both sets.',
+      'ALS-XZ is an Unfair-level technique for when smaller subsets, wings and chains have stalled but the board has several almost locked sets, meaning groups of cells with one more candidate than cells. It is easier to see when a unit is nearly filled with two- or three-candidate cells.',
+      'Find candidates for an ALS: N cells in one unit that between them contain exactly N+1 candidates, such as two cells with three candidates or three cells with four. List such sets, then look for two of them, A and B, that share two digits X and Z, where every X in A sees every X in B. That makes X restricted: the two sets cannot both contain X. Whichever way X falls, one of A or B must contain Z. Remove Z from every cell outside the sets that sees all the Z candidates of both A and B.',
+      'A group of cells is not an ALS unless it lies in a single unit and has exactly one more candidate than cells. The restricted common X must see every X in the other set; if even one pair of X candidates does not see each other, both sets could hold X and the argument fails. X and Z must be different digits, and the target cell must see every Z candidate in both sets while sitting outside the sets themselves. Practice in the app at /play/.',
     ],
   },
   {
@@ -199,7 +252,10 @@ export const TECHNIQUES = [
     summary: 'Alternating inference chains that mix strong and weak links.',
     body: [
       'A strong link says "if this is false, that is true". A weak link says "if this is true, that is false". An alternating chain that starts with a strong link and ends with one proves that at least one end is true.',
-      'Any cell that sees both ends of the chain with the same digit cannot hold that digit. If the chain closes into a loop, additional eliminations along the loop are possible. Turbot fish, skyscrapers, kites, X-chains and XY-chains are all special cases.',
+      'Any cell that sees both ends of the chain with the same digit cannot hold that digit. If the chain closes into a loop, further eliminations along the loop are possible. Turbot fish, skyscrapers, kites, X-chains and XY-chains are all special cases.',
+      'Nice loops and alternating inference chains are Unfair-level tools for puzzles that resist fish, wings, coloring and simpler chains. They are the general language behind many single-digit patterns, so a good grasp of strong and weak links pays off across the whole technique list.',
+      'Start from a candidate that belongs to a strong link, either a unit where its digit appears exactly twice or a bi-value cell. Follow it to the other candidate in that link, then cross a weak link to a candidate that cannot be true at the same time, then take another strong link, and keep alternating. If the chain ends on a strong link, at least one of its two ends is true, and any candidate of that digit which sees both ends can be removed. If the chain closes into a continuous loop, every weak link in the loop lets you eliminate any outside candidate that sees both of its endpoints; a discontinuous loop can force a single candidate to be true or false. In the app, chains are drawn with solid lines for strong links and dashed lines for weak links.',
+      'Both ends of an open chain must be strong links, and the links must alternate strong and weak; a chain that starts or ends with a weak link proves nothing about its ends. Do not treat a unit with three or more candidates for a digit as a strong link, and remember that the two candidates in a strong link must also see each other, since every link in the chain must prevent both neighbors from being true at once. Avoid visiting the same candidate or cell twice unless you are deliberately building a loop. For endpoint eliminations, both ends must carry the same digit. Practice in the app at /play/.',
     ],
   },
   {
@@ -210,6 +266,9 @@ export const TECHNIQUES = [
     body: [
       'Pick a digit. Find a unit where it has exactly two candidates (a strong link between A and B), another strong link between C and D, and connect them with a weak link: B and C see each other. If A is false then B is true, which makes C false, which makes D true. So at least one of A and D is true.',
       'Any cell that sees both A and D cannot hold the digit. Skyscrapers, 2-String Kites and Empty Rectangles are special shapes of the Turbot Fish, which is why the solver treats them as separate, simpler names.',
+      'Turbot Fish is a Hard-level single-digit pattern to check when the basic fish and wings have not helped and one digit has several units with exactly two candidates. It is the shortest chain built from two strong links, so it is a natural step before X-Chains.',
+      'Highlight the digit and find units that contain exactly two candidates for it; each is a strong link. Look for two such strong links where one candidate from the first sees one candidate from the second, forming the middle weak link, and the remaining candidate of each link becomes an end. At least one end must hold the digit, so remove the digit from any outside cell that sees both ends.',
+      'Make sure each strong link really has exactly two candidates for the digit in its unit, and that the middle two candidates see each other. Eliminate only from cells that see both ends, not from the ends or the middle cells, and only for the same digit. Drawing the links in the app helps confirm that the ends are the two candidates not used in the middle weak link. Practice in the app at /play/.',
     ],
   },
   {
@@ -220,6 +279,9 @@ export const TECHNIQUES = [
     body: [
       'Extend the turbot fish: strong link, weak link, strong link, weak link, and so on, always for the same digit, and always starting and ending with a strong link. If the first cell is false, the chain forces the last cell to be true. So at least one of the two ends is true.',
       'Remove the digit from every cell that sees both ends. The chain must not visit the same cell twice.',
+      'X-Chain is an Unfair-level extension to try when Turbot Fish and the named single-digit patterns fail and a digit still has many conjugate pairs across the grid. It handles any length of alternating links on one digit, so it can find eliminations far apart on the board.',
+      'Highlight the digit and build a chain of strong links connected by weak links. Start with a strong link, step through a candidate that sees a candidate of the next strong link, continue alternating, and finish with a strong link. The two unused ends of the first and last strong links are the endpoints: at least one of them must be the digit, so any cell that sees both ends cannot hold it. Keep the chain simple and never visit the same cell twice.',
+      'A chain must begin and end with a strong link; stopping on a weak link gives no conclusion about the ends. Do not use a unit with three or more candidates as a strong link, and check that each weak link joins two candidates that actually see each other. Avoid repeating a cell, since that makes a loop rather than an open chain, and remember that every link in an X-Chain is about the same digit. Practice in the app at /play/.',
     ],
   },
   {
@@ -230,6 +292,9 @@ export const TECHNIQUES = [
     body: [
       'Color several chains of strong links for one digit, each with its own two colors. Exactly one color per chain is true. Two rules link the chains:',
       'Type 2: if a cell of one color sees cells of both colors of another chain, that color cannot be true (one of the other chain\'s colors has to be, and the cell would clash with it). Remove the digit from all cells of that color. Type 1: if two cells of different chains see each other, those two colors cannot both be true, so one of the two other colors is. Any cell that sees both of those other colors loses the digit.',
+      'Multi Colors comes in on Hard puzzles when Simple Colors finishes with several separate chains for the same digit that do not interact on their own. It is still a single-digit method, so candidate highlighting and coloring in the app make it much easier to follow.',
+      'Color each separate chain of strong links for the digit with its own pair of colors, extending every chain until no more conjugate pairs attach. Then compare chains two at a time. For Type 2, look for a cell of one color that sees cells of both colors in another chain: that color cannot be true, so remove the digit from every cell of that color. For Type 1, look for two cells in different chains that see each other: those two colors cannot both be true, so the two opposite colors cannot both be false, and any cell that sees both of those opposite colors loses the digit. Remember that Simple Colors rules still apply inside each individual chain.',
+      'Type 2 needs a cell that sees both colors of the other chain, not two cells of the same color, and it eliminates the single color that clashes, not the whole chain\'s other color. For Type 1, be precise about which pair of colors sees each other and eliminate from cells seeing the two opposite colors. Do not mix colors from different chains as if they were one chain, and finish coloring each chain completely before applying the rules. If a single chain already gives a color wrap or trap, use Simple Colors instead. Practice in the app at /play/.',
     ],
   },
   {
@@ -240,6 +305,9 @@ export const TECHNIQUES = [
     body: [
       'A finned fish is a fish (X-Wing, Swordfish, Jellyfish) in which one base line has an extra candidate, the fin, that the cover lines do not cover. If the fin is false, the ordinary fish exists. If the fin is true, it removes the digit from every cell it sees.',
       'So only the cells that the plain fish would eliminate and that also see the fin can lose the digit. Those are usually cells in the fin\'s box. A Sashimi fish is a finned fish where one of the base lines is missing a corner, so only the fin and one other candidate remain in that line.',
+      'Finned and Sashimi fish are Hard-level single-digit patterns to look for when a digit nearly forms an X-Wing, Swordfish or Jellyfish but has an extra candidate or two spoiling the shape. They often show up after locked candidates have trimmed a digit\'s positions.',
+      'Highlight the digit and look for fish-like base rows or columns whose candidates almost all fall into the same number of cover columns. Any candidate in a base row that falls outside the cover columns is a fin; it must share a box with at least one corner of the fish. If all fins were false, the plain fish would exist; if a fin is true, it removes the digit from every cell that sees it. So a cell can lose the digit only if the plain fish would eliminate it there and it sees every fin. In practice these cells are usually in the fin\'s box.',
+      'An extra candidate is not a fin unless it sits in a base line and shares a box with a corner of the fish. Eliminate only in the cover columns, not in the base rows, and with two fins the target must see both of them. Do not use a finned fish when the plain fish already works; the plain fish is simpler and gives the same or more eliminations. A Sashimi fish has a base line missing a corner, so there is no plain fish underneath and the fin carries the whole argument. Practice in the app at /play/.',
     ],
   },
   {
@@ -250,6 +318,9 @@ export const TECHNIQUES = [
     body: [
       'A normal fish uses rows as base lines and columns as cover lines (or the reverse). A Franken fish may use boxes among the base or the cover sets. A Mutant fish mixes rows, columns and boxes on both sides.',
       'The rule stays the same: N base units and N cover units, every candidate of the digit in the base units lies in a cover unit, and the base units do not overlap. Then the digit must sit in exactly one cell of each base unit and therefore be used up by the cover units; all other candidates of the cover units can be removed. Fins and sashimi work as for ordinary fish. Mutant fish are very rare.',
+      'Franken and Mutant fish are Unfair-level steps for stubborn single-digit situations after ordinary, finned and named fish have been checked. They are practical to learn from the solver\'s diagrams rather than from scratch by hand, because choosing base and cover sets among rows, columns and boxes takes practice.',
+      'Pick one digit and think of its candidates as links between the units that contain them. Choose N base units that do not share any cell, and N cover units such that every candidate in the base units lies in a cover unit. Then the digit must occupy one cell in each base unit, using up all N copies in the cover units. Any other candidate for the digit in a cover unit, outside the base units, can be removed. Franken fish allow boxes among the base or cover units; Mutant fish mix rows, columns and boxes on both sides. Fins and sashimi work as they do for ordinary fish.',
+      'The base units must be disjoint: if two base units share a cell, the counting argument breaks and eliminations can be wrong. Every candidate in the base units must be covered, unless you are deliberately handling fins. Do not eliminate candidates that are themselves in a base unit, since those are the corners that hold the digit. Check that you have the same number of base and cover units and that no cover unit is unnecessary. Practice with solver diagrams in the app at /play/.',
     ],
   },
   {
@@ -260,6 +331,9 @@ export const TECHNIQUES = [
     body: [
       'Take the two or three cells where a box and a line (row or column) cross. Together they hold at least two more digits than they have cells. Look for a group of cells in the line (outside the box) and a group in the box (outside the line) whose digits come from the crossing cells, with the two groups using different digits, so that the digits of all three groups number exactly as many as their cells.',
       'Then these cells are a locked set. Remove from the rest of the line every digit of the three groups that does not appear in the box group, and from the rest of the box every digit that does not appear in the line group.',
+      'Sue de Coq is an Unfair-level pattern to look for when a box and a line share a small set of cells with more digits than cells, and the remaining candidates outside the intersection are tightly restricted. It is rare, but it is powerful when the candidate lists in one box and one line line up.',
+      'Choose a line (row or column) crossing a box and look at the empty cells where they overlap; there are at most three. Then check the other empty cells of that line outside the box and the other empty cells of the box outside the line. You are looking for a group in the line and a group in the box whose candidates all come from the crossing cells, with the two groups using different digits, so that the crossing cells plus the two groups contain exactly as many different digits as cells. When those three groups match, they form a locked set. Remove from the rest of the line every digit of the locked set that does not appear in the box group, and from the rest of the box every digit that does not appear in the line group.',
+      'Only empty cells count toward the groups, and each group must lie in the right place: the line group outside the box, the box group outside the line. If a group contains a digit that is not in the crossing cells, or the two groups overlap in a digit, the count does not work. Be careful to split the eliminations correctly between the rest of the line and the rest of the box. Reading the pattern as three almost locked sets can help avoid mistakes. Practice in the app at /play/.',
     ],
     tip: 'A Sue de Coq is a pair of almost locked sets with a special shape. If you know ALS-XZ it helps to read the diagram as three almost locked sets.',
   },
@@ -271,6 +345,9 @@ export const TECHNIQUES = [
     body: [
       'Take three almost locked sets A, B and C. C is linked to A by a restricted common digit X and to B by a different restricted common digit Y. A and B share a third digit Z.',
       'If X is not in A, then A holds Z. If X is in A, then C loses X and holds Y, so B loses Y and holds Z. So one of A and B contains Z. Any cell that sees all Z candidates of both A and B cannot be Z.',
+      'ALS-XY-Wing is an Unfair-level technique to try when ALS-XZ finds no useful restricted common, but three almost locked sets appear to chain together. It is a bridge between the two-set ALS-XZ and longer ALS chains.',
+      'Start with a central almost locked set C. Look for a set A that shares a restricted common digit X with C, meaning every X in A sees every X in C, and a second set B that shares a different restricted common digit Y with C. A and B must also share a third digit Z that is not used as either link. Then one of A or B must contain Z, so remove Z from any cell outside the sets that sees all Z candidates in both A and B. In practice, ALS-XY-Wing often looks like three clusters of cells around a common cell or unit.',
+      'The two restricted commons must be different digits; if the same digit links both sides, this is not the pattern. Z must appear in both end sets and must not be one of the linking digits, and every restriction must hold for all candidates of the linked digit. The elimination target must see every Z candidate in A and every Z candidate in B and must not belong to either set. Check that each group is a true ALS: N cells in a single unit with N+1 candidates. Practice in the app at /play/.',
     ],
   },
   {
@@ -281,6 +358,9 @@ export const TECHNIQUES = [
     body: [
       'Link almost locked sets in a row, each pair connected by a restricted common digit, and consecutive links using different digits. At the two ends of the chain, look for a digit Z that both end sets contain and that is not used in the links.',
       'If the first set does not contain Z, the chain forces the last set to hold it. So at least one end set contains Z, and every cell that sees all Z candidates of both ends cannot be Z. ALS-XZ and ALS-XY-Wing are the chains of two and three sets.',
+      'ALS-Chain is the general Unfair-level form of the ALS family, useful when ALS-XZ and ALS-XY-Wing do not apply but several almost locked sets can be linked together. Longer chains are found more easily by the solver than by eye.',
+      'List the almost locked sets you can find and note which pairs share a restricted common digit, where every candidate of that digit in one set sees every candidate of it in the other. String the sets together so each pair is linked by a restricted common and consecutive links use different digits. At the two ends of the chain, look for a digit Z that both end sets contain and that is not one of the linking digits. At least one end set must contain Z, so remove Z from every cell outside the chain that sees all Z candidates in both end sets. A chain of two sets is ALS-XZ, and a chain of three with a central set linked twice is ALS-XY-Wing.',
+      'Watch the link digits: two consecutive links made from the same digit do not form a valid ALS chain. Z must be present in both end sets and must be different from every linking digit. The target cell must see every Z candidate in both ends, and must not be inside any set of the chain, and no set should be reused along the way. Finally, each group must really be an ALS in a single unit with one more candidate than cells. Practice in the app at /play/.',
     ],
   },
   {
@@ -291,6 +371,9 @@ export const TECHNIQUES = [
     body: [
       'Take a cell (the stem) with candidates a, b, c. For each of them find an almost locked set that contains that digit, where every candidate of the digit in the set sees the stem cell. Whatever digit the stem takes, the matching set loses that digit and becomes locked.',
       'Now look for a digit Z (not one of the stem\'s digits) that every one of the sets contains. Whichever set is locked holds Z, so any cell that sees all Z candidates in all the sets cannot be Z.',
+      'Death Blossom is a rare Unfair-level technique to look for when a single cell with three candidates has almost locked sets attached to each of its digits, all sharing a further digit. It is one of the last ALS-based steps before chains and forcing methods.',
+      'Pick a cell (the stem) with candidates a, b and c. For each candidate, find an almost locked set that contains that digit and in which every candidate of that digit sees the stem cell. Because of that visibility, whichever candidate the stem takes, the matching set loses that digit and becomes a locked set. Then look for a digit Z, different from a, b and c, that every one of the sets contains. Whichever set is locked must contain Z, so any cell outside the sets that sees every Z candidate in every set cannot be Z.',
+      'For each stem digit, all candidates of that digit in the matching ALS must see the stem; if even one escapes, the set may not lose the digit. All sets must share the extra digit Z, and Z cannot be one of the stem\'s candidates. The target cell must see every Z candidate in every set, not just one set. Check that each group is a genuine almost locked set in one unit, and remember this pattern is uncommon, so verify the shape carefully before trusting an elimination. Practice in the app at /play/.',
     ],
   },
   {
@@ -302,6 +385,8 @@ export const TECHNIQUES = [
       'A Hidden Rectangle is a Unique Rectangle in which one corner holds only the two rectangle digits. If one of the digits appears only inside the rectangle in the row and column of the opposite corner, the other digit can be removed from that opposite corner.',
       'An Avoidable Rectangle uses solved cells instead of cells with two candidates. A cell you solved yourself (not a given) could be swapped, so a rectangle of two such cells with the matching digits cannot be completed to a deadly pattern. Type 1: three corners fit, and the fourth cannot take the digit that would complete the pattern.',
       'BUG+1 (bivalue universal grave plus one): if every unsolved cell had two candidates and every digit appeared exactly twice in each unit, the puzzle would have several solutions. If all unsolved cells have two candidates except one with three, the digit that appears three times in its row, column and box has to go in that cell, so its other two candidates can be removed.',
+      'These techniques are for Hard puzzles when ordinary logic stalls and the puzzle is known to have exactly one solution. BUG+1 is especially useful near the end of a solve, when nearly every unsolved cell has exactly two candidates. Look for a Hidden Rectangle among unique rectangles where one corner holds only the two rectangle digits. Check the row and column of the opposite corner: if one rectangle digit appears only inside the rectangle in those two units, the other digit can be removed from that opposite corner. Avoidable Rectangles use solved cells that were not givens: because you placed them yourself, swapping two such cells would also give another solution, so the matching digits cannot complete a deadly pattern there. For BUG+1, scan the unsolved cells for exactly one cell with three candidates while every other unsolved cell has two; the digit that appears three times in that cell\'s row, column and box must go there.',
+      'Common mistakes include treating given cells as avoidable, since givens cannot be swapped, and applying any of these steps when the puzzle has not been shown to have a unique solution. For Hidden Rectangles, confirm that the corner really has only the two digits and that the digit is confined in the correct row and column. For BUG+1, make sure exactly one unsolved cell has three candidates and all the others have two, and check the digit counts in all three units. Practice in the app at /play/.',
     ],
     tip: 'All of these only work when the puzzle has exactly one solution. The app marks such hints, and puzzles you import are checked for a unique solution first.',
   },
@@ -313,6 +398,9 @@ export const TECHNIQUES = [
     body: [
       'In a finned fish either the plain fish exists, or one of the fins is true. A Kraken fish uses chains to deal with the fins. Type 1: a candidate of the digit that the plain fish would eliminate, but which does not see the fins. If a chain from every fin leads to that candidate being false, it can be removed in every case.',
       'Type 2: for a cover unit, find chains from all the base candidates in it (and from every fin) that lead to one and the same candidate being false. In an ordinary fish exactly one of those base candidates is true, so that candidate is false whichever it is. Type 2 may eliminate any digit, not only the fish digit. The search is slow, and Kraken fish are among the hardest techniques HoDoKu looks for.',
+      'Kraken Fish is one of the Extreme-level techniques the solver tries near the end of its search, when a finned fish cannot make a direct elimination but chains from the fins lead somewhere useful. It is rare and slow, and not something to hunt by hand unless you are studying how chains and fish combine.',
+      'Start from an almost-fish on one digit: base and cover units with one or more fins. For Type 1, pick a candidate of the fish digit that the plain fish would eliminate but that does not see all the fins. Trace a chain from each fin that proves this candidate false; if every fin leads to the same false conclusion, the candidate can be removed. For Type 2, pick a cover unit and trace chains from all the fish digit\'s candidates in that cover unit within the base units, and from every fin, to one and the same candidate being false. Type 2 can eliminate any digit, not only the fish digit.',
+      'Every fin must be accounted for: leaving one fin without a chain breaks the argument. In Type 2 the list of starting points must include all base candidates in the cover unit plus all fins, not just the ones that happen to give chains. Each chain must genuinely connect its starting candidate to the elimination, and the base and cover sets must form a valid almost-fish before chains are added. When a simple finned fish already gives an elimination, use that instead. Practice with the solver\'s drawings in the app at /play/.',
     ],
   },
   {
@@ -323,6 +411,9 @@ export const TECHNIQUES = [
     body: [
       'A template is one way to place a digit once in every row, column and box: there are 46,656 of them. For each digit, discard the templates that use a cell where the digit is not allowed or that miss a cell where it is already placed. If every remaining template of a digit contains a cell, the digit goes there (Template Set). If no remaining template contains a cell, the digit can be removed from it (Template Delete).',
       'The solver can also drop templates that overlap a cell which another digit needs for all its templates, and repeat. This is a computer-sized technique that people rarely use by hand. In HoDoKu it is a last resort before trial and error, and it is switched off by default.',
+      'Templates are an Extreme-level last resort for the solver, used after pattern techniques fail and before trial and error. They are not practical by hand; you would need to track tens of thousands of placements per digit. In HoDoKu they are switched off by default, and the app can switch them on when you want the solver to search with them.',
+      'You do not spot templates on a board directly. Instead, think of each digit separately: take every way to place that digit once in each row, column and box, and cross out the placements that use a cell where the digit is not a candidate or miss a cell where it is already placed. If all surviving placements share a cell, that cell must hold the digit; if none of them uses a cell, the digit can be removed there. The solver can also remove templates that conflict with a cell another digit needs in all of its templates, repeating this as templates disappear.',
+      'The most common mistake is trying to do templates by hand or treating the first template you find as the answer; only the overlap of all remaining templates proves anything. Templates must agree with the current candidates, so stale pencil marks or an unrecorded placement can make the result wrong. Remember that the basic Template Set and Template Delete rules work one digit at a time, while cross-digit pruning is an extra step. Because it is a computer method, use the app rather than paper for this one. Practice in the app at /play/.',
     ],
   },
   {
@@ -333,6 +424,9 @@ export const TECHNIQUES = [
     body: [
       'Assume a candidate is true and follow every consequence (singles, eliminations). Do the same for the other possible candidates in a cell, or for the other positions of a digit in a unit. If all branches end in the same conclusion (a placement or an elimination), that conclusion is a fact.',
       'Forcing chains follow one chain at a time. Forcing nets may use any number of consequences, including singles, at each step, and are the hardest logical techniques HoDoKu searches for.',
+      'Forcing chains and nets are Extreme-level techniques, tried when every named pattern has failed. They are also the idea behind the AI Coach\'s contradiction prover: place a candidate, follow the forced singles it triggers, and see whether the board contradicts itself. The app\'s Why not? button does this for any candidate you select.',
+      'Choose a cell with two or three candidates, or a digit with two or three possible places in a unit. Assume one candidate is true and follow only consequences that are forced, usually singles and the eliminations they cause, until you reach a contradiction or a firm result. Then do the same for the other candidates in that cell or unit. Even better, start both branches and look for a conclusion they share: if every possible candidate in the cell leads to the same placement or elimination, that conclusion is true no matter which candidate is right. A forcing chain follows a single path at each assumption; a forcing net allows many consequences to fan out at once.',
+      'The branches must cover every possibility: if a cell has three candidates and you test only two, the shared conclusion is not proven. Keep branches separate and do not use a consequence from one assumption while following another. Only forced steps belong inside a branch; a candidate that merely looks unlikely is not a consequence. Finally, a contradiction proves that the assumption is false, not that the opposite candidate is true in general, unless every other candidate has also been ruled out. Practice in the app at /play/, where the AI Coach can show the forced steps for you.',
     ],
   },
 ];
