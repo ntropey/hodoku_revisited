@@ -100,6 +100,44 @@ test('the home page links to Microsoft Store and Google Play', () => {
   assert.ok(page.includes('https://play.google.com/store/apps/details?id=com.revisitedlabs.hodoku'), 'links to Google Play');
 });
 
+test('contact page has a static mailto form, fallback address, and ContactPage schema', () => {
+  const html = readFileSync(join(dist, 'contact.html'), 'utf8');
+  assert.match(html, /<h1>Contact<\/h1>/);
+  assert.match(html, /Send a message to engineering support/);
+  assert.match(html, /id="contact-form"[^>]*action="mailto:support@revisitedlabs\.com"/);
+  for (const field of ['name', 'email', 'topic', 'message']) {
+    assert.ok(html.includes(`name="${field}"`), `form field ${field}`);
+  }
+  for (const topic of ['General', 'Hodoku', 'Store purchase', 'Privacy or security']) {
+    assert.ok(html.includes(`<option>${topic}</option>`), `topic ${topic}`);
+  }
+  assert.match(html, /<a href="mailto:support@revisitedlabs\.com">support@revisitedlabs\.com<\/a>/);
+  assert.match(html, /mailto:support@revisitedlabs\.com\?subject=/);
+  assert.match(html, /"ContactPage"/);
+  assert.match(html, /"email":"support@revisitedlabs\.com"/);
+  assert.match(html, /run entirely in your browser/);
+  const home = readFileSync(join(dist, 'index.html'), 'utf8');
+  assert.match(home, /<a href="contact">Contact<\/a>/);
+  const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+  assert.match(sitemap, /<loc>https:\/\/example\.org\/contact<\/loc>/);
+});
+
+test('technique guides have 3-5 paragraphs each and point to the app', () => {
+  for (const t of TECHNIQUES) {
+    assert.ok(t.body.length >= 3 && t.body.length <= 5, `${t.slug}: ${t.body.length} paragraphs`);
+    assert.ok(t.body.some((p) => p.includes('/play/')), `${t.slug}: mentions /play/`);
+    const html = readFileSync(join(dist, `techniques/${t.slug}.html`), 'utf8');
+    assert.ok(html.includes('<p>'), `${t.slug}: renders paragraphs`);
+  }
+});
+
+test('home page has a unique text section about step-by-step solving', () => {
+  const home = readFileSync(join(dist, 'index.html'), 'utf8');
+  assert.match(home, /Why a step-by-step sudoku solver matters/);
+  assert.match(home, /class="why"/);
+  assert.match(home, /logic puzzle, not a guessing game/);
+});
+
 test('technique pages with a worked example contain a diagram', () => {
   const withExample = ['x-wing', 'xy-wing', 'hidden-single', 'als-xz', 'nice-loops', 'forcing-chains', 'skyscraper'];
   for (const slug of withExample) {
