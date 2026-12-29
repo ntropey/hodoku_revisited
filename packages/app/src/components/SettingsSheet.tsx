@@ -1,4 +1,4 @@
-import { isAppShell, isNativeApp } from '../platform';
+import { isAppShell } from '../platform';
 import { HINT_LEVEL_NAMES, LEVEL_NAMES } from '../protocol';
 import { TECHNIQUE_GROUPS } from '../techniqueGroups';
 import { DEFAULT_COLORKU_COLORS, type NotesToggleKey, type Settings, type Theme } from '../ui';
@@ -12,7 +12,6 @@ interface Props {
 }
 
 export function SettingsSheet({ settings, onChange, onResetNotes, onClearNotes, onClose }: Props) {
-  const native = isNativeApp();
   const appShell = isAppShell();
   const disabled = new Set(settings.disabledTechniques);
   const toggle = (type: string, enabled: boolean) => {
@@ -151,22 +150,6 @@ export function SettingsSheet({ settings, onChange, onResetNotes, onClearNotes, 
             >
               Privacy
             </a>
-            {!native && (
-              <>
-                {' '}
-                ·{' '}
-                <button
-                  type="button"
-                  className="linkbtn"
-                  onClick={() => {
-                    onClose();
-                    (window as unknown as { hodokuOpenConsent?: () => void }).hodokuOpenConsent?.();
-                  }}
-                >
-                  Cookie settings
-                </button>
-              </>
-            )}
           </p>
         </details>
       </div>

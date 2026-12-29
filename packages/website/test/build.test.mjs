@@ -31,42 +31,27 @@ test('internal links resolve', () => {
   }
 });
 
-test('every page (including /play/) has the consent-aware AdSense loader and never loads AdSense statically', () => {
+test('no ads.txt and no AdSense or consent banner markup on any page (including /play/)', () => {
+  assert.ok(!existsSync(join(dist, 'ads.txt')), 'ads.txt must not be emitted');
   const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.html') ? [join(d, e.name)] : []));
   const files = walk(dist);
   assert.ok(files.length > TECHNIQUES.length, 'found the marketing pages');
+  const forbidden = /adsbygoogle|googlesyndication|ca-pub-|googlefc|hodoku-consent|Cookie settings/i;
   for (const file of files) {
     const html = readFileSync(file, 'utf8');
-    assert.match(html, /hodoku-consent/, `${file}: storage key / banner`);
-    assert.match(html, /role="dialog"/, `${file}: dialog markup`);
-    assert.match(html, /aria-modal="true"/, `${file}: aria-modal`);
-    assert.ok(!/<script[^>]*\bsrc="[^"]*adsbygoogle\.js/.test(html), `${file}: no static AdSense <script> tag`);
-    assert.match(html, /adsbygoogle\.js\?client=/, `${file}: consent-gated AdSense loader`);
+    const head = Buffer.from(html, 'utf8').subarray(0, 1024).toString('utf8');
+    assert.match(head, /<meta charset/i, `${file}: <meta charset> within first 1024 bytes`);
+    assert.ok(!forbidden.test(html), `${file}: contains forbidden ad/consent string`);
   }
 });
 
-test('the consent script gates AdSense, remembers accept/reject, and can be reopened', () => {
-  const html = readFileSync(join(dist, 'index.html'), 'utf8');
-  assert.match(html, /localStorage/, 'stores the choice in localStorage');
-  assert.match(html, /'granted'/, 'accept is stored');
-  assert.match(html, /'denied'/, 'reject is stored too (no re-prompt)');
-  assert.match(html, /ad_user_data/, 'Google Consent Mode v2 parameters are initialized and updated');
-  assert.match(html, /ad_personalization/, 'Google Consent Mode v2 ad_personalization signal');
-  assert.match(html, /googlefc/, 'hooks Google Funding Choices / AdSense CMP');
-  assert.match(html, /Cookie settings/, 'footer control to withdraw consent');
-  // The AdSense URL is built into a script element at runtime, never a static tag.
-  assert.ok(!/<script[^>]*src="https:\/\/pagead2\.googlesyndication\.com/.test(html));
-  assert.match(html, /v:V/, 'the stored choice carries a version');
-});
-
-test('privacy page explains the consent banner and the locally stored choice', () => {
+test('privacy page states there are no ads or tracking cookies and keeps local storage and /play/ notes', () => {
   const html = readFileSync(join(dist, 'privacy.html'), 'utf8');
-  assert.match(html, /consent banner/i);
+  assert.match(html, /<h2>No advertising or tracking cookies<\/h2>/);
   assert.match(html, /local storage/i);
-  assert.match(html, /hodoku-consent/);
-  assert.match(html, /Cookie settings/);
-  assert.match(html, /adssettings\.google\.com/, 'keeps the Google ad settings link');
   assert.match(html, /play\//, 'keeps the statement about /play/');
+  assert.match(html, /zero ads/i);
+  assert.match(html, /support@revisitedlabs\.com/);
 });
 
 test('sitemap and robots are written when SITE_URL is set', () => {

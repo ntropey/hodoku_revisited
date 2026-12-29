@@ -106,8 +106,8 @@ nudges, 4-stage interactive step walkthroughs on the board, a "Why not?" contrad
 moves to a conflict, and shareable `?prove=` / `?coach=1` deep links), a **date-seeded Daily Puzzle** with shareable
 result cards, **command search** (Ctrl/Cmd+K), responsive desktop/sheet layout, ARIA-labeled board, a timer,
 mistake marking, `?p=`/`?level=` links, a **precomputed puzzle bank** for instant starts, technique guides with
-solver-verified diagrams and JSON-LD structured data, an `analyze()`-driven Summary, and the site layer (downloads,
-ads, Google Consent Mode v2 + EU/UK consent banner).
+solver-verified diagrams and JSON-LD structured data, an `analyze()`-driven Summary, and the site layer (downloads;
+zero ads, no tracking cookies, and no consent banner).
 
 ## Status of the gaps
 

@@ -60,10 +60,8 @@ Before finishing a change, run `pnpm typecheck` and `pnpm test`, and the affecte
 - **Game logic is pure.** `packages/app/src/game.ts` is pure and unit-tested; keep UI concerns out of
   it.
 - **The website is generated.** `packages/website/src/build.mjs` writes every page from string
-  literals and emits no separate JS assets (scripts are inlined, e.g. `gate.mjs`, `consent.mjs`).
-  `/play/` is the app's own Vite build copied verbatim. The one site-only addition is the consent
-  banner and consent-gated AdSense loader, which `consent.mjs` injects into `/play/` too. Don't add
-  anything else to the app.
+  literals and emits no separate JS assets (scripts are inlined, e.g. `gate.mjs`).
+  `/play/` is the app's own Vite build copied verbatim.
 - **The manual documents the app.** `packages/website/src/manual.mjs` must be kept in step with the
   app's behavior.
 - **Stored values are a contract.** Settings, saved games, the library and the game mode live in the
@@ -71,9 +69,8 @@ Before finishing a change, run `pnpm typecheck` and `pnpm test`, and the affecte
   is shown as "Practicing") resets people's data; change the label, not the value, or migrate.
 - **The service worker** (`packages/app/public/sw.js`) fetches pages network-first and hashed assets
   cache-first, so a deploy shows on the next visit and the app works offline. Keep that split if you touch it.
-- **Ads load only after consent.** `consent.mjs` adds the banner to every site page, including `/play/`;
-  the AdSense script is injected only after Accept. Ads run on the guide pages and in the app under
-  `/play/`. Keep ad slots out of the game's own UI (board, dialogs, solver panel).
+- **No ads or tracking cookies.** The site and app carry no advertising scripts, no consent banner,
+  and no analytics. Do not add AdSense, `ads.txt`, or third-party ad loaders.
 
 ## Do not edit generated files
 
