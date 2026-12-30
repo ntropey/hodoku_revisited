@@ -7,7 +7,6 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ADSENSE_CLIENT, applyConsent } from './consent.mjs';
 import { caption, diagram, legend } from './diagram.mjs';
 import { applyGate } from './gate.mjs';
 import { LEARN } from './learn.mjs';
@@ -63,7 +62,6 @@ function page({ title, description, root, body, path, wide, jsonld }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google-adsense-account" content="ca-pub-6409516653999633">
 <meta name="msvalidate.01" content="154ADF6C231F0A051ADFE027C55A9FFF">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -585,12 +583,10 @@ add(
         }
       : undefined,
     body: `<h1>Privacy</h1>
-<p>The app runs entirely in your browser. Puzzles are generated and solved on your device. Your current game and settings are saved in your browser's local storage so you can continue later; they are never sent to a server.</p>
-<h2>Advertising</h2>
-<p>This site, including the app at <code>/play/</code>, shows ads served by Google AdSense. For visitors in the EEA, the UK and Switzerland, Google Consent Mode v2 (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code> and <code>analytics_storage</code>) defaults to denied and Google's certified IAB TCF v2.2 consent banner asks whether you accept cookies and personalized ads. Any visitor can also review, change or withdraw consent at any time with the "Cookie settings" button in the footer, which opens Google's consent manager (or stores your local preference under <code>hodoku-consent</code> in your browser's local storage, so rejecting disables the advertising script).</p>
-<p>You can also manage or turn off personalized ads in <a href="https://adssettings.google.com/">Google's ad settings</a>, and learn how Google uses data at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
-<p>The solver app under <a href="play/">/play/</a> shares the same consent preference (and offers "Cookie settings" under <em>Settings → About and license</em>). Your games, history and settings stay in your browser.</p>
-<p>This site has no accounts and uses no analytics of its own.</p>
+<p>The app runs entirely in your browser. Puzzles are generated and solved on your device. Your current game, history and settings are saved in your browser's local storage so you can continue later; they are never sent to a server.</p>
+<h2>No advertising or tracking cookies</h2>
+<p>This site and the solver app under <a href="play/">/play/</a> have zero ads, no Google AdSense, no tracking cookies and no analytics. There is no consent banner because nothing sets advertising or tracking cookies.</p>
+<p>There are no accounts. Your games, history and settings stay in your browser's local storage.</p>
 <p>Questions: email <a href="mailto:support@revisitedlabs.com">support@revisitedlabs.com</a>.</p>`,
   }),
 );
@@ -648,7 +644,7 @@ add(
 <li><strong>Bugs and wrong hints:</strong> tell us which page or puzzle you were on, what you expected, and what happened. A puzzle string or a shared link helps.</li>
 <li><strong>The website and guides:</strong> unclear wording, typos or a technique guide that could explain something better.</li>
 <li><strong>Store purchases:</strong> include the store you bought from and the email address on the order. Billing and refunds are handled by the store, but we can help with app problems.</li>
-<li><strong>Privacy and security:</strong> questions about cookies, consent, ads or a security report. See the <a href="privacy">privacy page</a> as well.</li>
+<li><strong>Privacy and security:</strong> privacy questions or a security report. See the <a href="privacy">privacy page</a> as well.</li>
 </ul>
 <h2>What stays on your device</h2>
 <p>Puzzles and games run entirely in your browser. There are no accounts, and no data leaves your device: your games, history and settings are stored locally in your browser. The contact form is the only part of this site that hands a message to your email app, and only when you submit it.</p>
@@ -817,9 +813,6 @@ for (const [id, , w] of FONTS) cpSync(join(fontSrc, id, 'files', `${id}-latin-${
 if (existsSync(appDist)) cpSync(appDist, join(out, 'play'), { recursive: true });
 else console.warn('packages/app/dist not found: the site is built without /play/');
 
-// Consent banner + consent-gated AdSense on all generated pages (including /play/index.html when built).
-console.log(`consent banner added to ${applyConsent(out)} pages`);
-
 // a custom domain (anything but github.io) gets a CNAME file so Pages keeps serving it
 if (siteUrl && siteUrl !== '/' && !new URL(siteUrl).hostname.endsWith('github.io')) writeFileSync(join(out, 'CNAME'), new URL(siteUrl).hostname + '\n');
 
@@ -858,8 +851,6 @@ writeFileSync(
   Cache-Control: public, max-age=31536000, immutable
 `,
 );
-
-writeFileSync(join(out, 'ads.txt'), `google.com, pub-${ADSENSE_CLIENT.replace('ca-pub-', '')}, DIRECT, f08c47fec0942fa0\n`);
 
 const gated = Boolean(process.env.SITE_PASSWORD);
 if (!gated && siteUrl !== '/') {
